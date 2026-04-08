@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Viresh Ghansham Patil — WHOOP Regulatory Affairs</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #050505;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .whoop-wrap {
+      background: #0a0a0a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 0 0 12px;
+      width: 100%;
+      max-width: 720px;
+    }
+    .whoop-header {
+      background: #111;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 20px;
+      border-bottom: 1px solid #222;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .whoop-logo { font-size: 11px; font-weight: 700; letter-spacing: 4px; color: #fff; text-transform: uppercase; }
+    .whoop-tag { font-size: 9px; color: #555; letter-spacing: 1.5px; text-transform: uppercase; }
+    .member-bar {
+      background: #0f0f0f; padding: 10px 20px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #0d2a1a; border: 2px solid #2ee89a;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12px; color: #2ee89a; flex-shrink: 0;
+    }
+    .member-info h1 { font-size: 14px; font-weight: 600; color: #ffffff; }
+    .member-info p { font-size: 9px; color: #666; margin-top: 2px; letter-spacing: 0.8px; text-transform: uppercase; }
+    .member-meta { margin-left: auto; text-align: right; }
+    .member-meta .status { font-size: 9px; color: #2ee89a; letter-spacing: 1px; font-weight: 600; text-transform: uppercase; }
+    .member-meta .loc { font-size: 9px; color: #444; margin-top: 2px; }
+
+    .ring-row { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #1a1a1a; }
+    .ring-card { padding: 10px 8px; display: flex; flex-direction: column; align-items: center; border-right: 1px solid #1a1a1a; }
+    .ring-card:last-child { border-right: none; }
+    .ring-label { font-size: 8px; letter-spacing: 2px; color: #555; text-transform: uppercase; margin-bottom: 6px; }
+    .ring-container { position: relative; width: 58px; height: 58px; margin-bottom: 6px; }
+    .ring-container svg { width: 58px; height: 58px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: #1c1c1c; stroke-width: 5; }
+    .ring-score { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 15px; font-weight: 700; text-align: center; line-height: 1; }
+    .ring-score span { font-size: 8px; font-weight: 400; color: #555; display: block; margin-top: 1px; letter-spacing: 1px; }
+    .ring-desc { font-size: 9px; color: #666; text-align: center; line-height: 1.4; }
+    .recovery .ring-score { color: #2ee89a; }
+    .strain .ring-score { color: #e84c4c; }
+    .sleep .ring-score { color: #4ca3e8; }
+
+    .body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .col-left { border-right: 1px solid #1a1a1a; }
+
+    .section { padding: 10px 16px 0; }
+    .section-head { font-size: 8px; letter-spacing: 3px; color: #444; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .section-head::after { content: ''; flex: 1; height: 1px; background: #1c1c1c; }
+
+    .insight-box { background: #0c1a12; border: 1px solid #1a3a22; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+    .insight-text { font-size: 9.5px; color: #7abf96; line-height: 1.5; }
+    .insight-text strong { color: #2ee89a; font-weight: 600; }
+
+    .bar-item { margin-bottom: 7px; }
+    .bar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+    .bar-name { font-size: 9.5px; color: #bbb; }
+    .bar-pct { font-size: 9px; font-weight: 600; }
+    .bar-track { background: #1c1c1c; border-radius: 3px; height: 4px; overflow: hidden; }
+    .bar-fill { height: 4px; border-radius: 3px; }
+
+    .tl-item { display: flex; gap: 8px; padding-bottom: 8px; position: relative; }
+    .tl-item:not(:last-child)::before { content: ''; position: absolute; left: 11px; top: 24px; bottom: 0; width: 1px; background: #1e1e1e; }
+    .tl-dot { width: 22px; height: 22px; border-radius: 50%; background: #0d1f14; border: 1px solid #2ee89a; display: flex; align-items: center; justify-content: center; font-size: 7px; color: #2ee89a; font-weight: 700; flex-shrink: 0; }
+    .tl-content { padding-top: 2px; }
+    .tl-role { font-size: 10px; font-weight: 600; color: #e8e8e8; }
+    .tl-org { font-size: 9px; color: #2ee89a; margin-top: 1px; }
+    .tl-date { font-size: 8px; color: #444; margin-top: 1px; }
+    .tl-desc { font-size: 8.5px; color: #777; margin-top: 3px; line-height: 1.45; }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 4px; }
+    .stat-card { background: #0f0f0f; border-radius: 8px; padding: 8px 10px; border: 1px solid #1c1c1c; }
+    .s-label { font-size: 7.5px; color: #444; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+    .s-val { font-size: 12px; font-weight: 600; }
+    .s-sub { font-size: 8.5px; color: #555; margin-top: 2px; line-height: 1.35; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; }
+    .badge { background: #111; border: 1px solid #222; border-radius: 20px; padding: 3px 8px; font-size: 8px; color: #999; }
+    .badge.g { border-color: #1a3d26; color: #2ee89a; }
+    .badge.b { border-color: #1a2f4a; color: #4ca3e8; }
+    .badge.r { border-color: #3a1a1a; color: #e84c4c; }
+    .badge.a { border-color: #3a2a10; color: #e8a63a; }
+
+    .proj-card { background: #0f0f0f; border: 1px solid #1c1c1c; border-radius: 8px; padding: 8px 10px; margin-bottom: 4px; }
+    .proj-title { font-size: 10px; font-weight: 600; color: #e8e8e8; margin-bottom: 3px; }
+    .proj-sub { font-size: 8.5px; color: #666; line-height: 1.45; }
+    .proj-tags { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+    .proj-tag { font-size: 8px; padding: 2px 6px; border-radius: 3px; background: #0d2a1a; color: #2ee89a; border: 1px solid #1a3a22; }
+
+    .whoop-footer { margin: 10px 16px 0; padding-top: 8px; border-top: 1px solid #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
+    .footer-contact { font-size: 8.5px; color: #555; line-height: 1.6; }
+    .footer-contact span { color: #2ee89a; }
+    .footer-cta { font-size: 9px; color: #2ee89a; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
+
+    @media print {
+      body { background: #050505 !important; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .whoop-wrap { border-radius: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="whoop-wrap">
+
+  <div class="whoop-header">
+    <div class="whoop-logo">WHOOP</div>
+    <div class="whoop-tag">Regulatory Affairs · Candidate Dashboard</div>
+  </div>
+
+  <div class="member-bar">
+    <div class="avatar">VGP</div>
+    <div class="member-info">
+      <h1>Viresh Ghansham Patil</h1>
+      <p>MS Regulatory Affairs · Northeastern University · Boston, MA</p>
+    </div>
+    <div class="member-meta">
+      <div class="status">Peak Readiness</div>
+      <div class="loc">B.Pharm · 1+ Yrs Experience</div>
+    </div>
+  </div>
+
+  <div class="ring-row">
+    <div class="ring-card recovery">
+      <div class="ring-label">Recovery</div>
+      <div class="ring-container">
+        <svg viewBox="0 0 58 58">
+          <circle class="ring-bg" cx="29" cy="29" r="23"/>
+          <circle fill="none" stroke="#2ee89a" stroke-width="5" cx="29" cy="29" r="23" stroke-dasharray="144" stroke-dashoffset="13" stroke-linecap="round"/>
+        </svg>
+        <div class="ring-score">91%<span>score</span></div>
+      </div>
+      <div class="ring-desc">FDA · EU MDR<br>regulatory readiness</div>
+    </div>
+    <div class="ring-card strain">
+      <div class="ring-label">Strain</div>
+      <div class="ring-container">
+        <svg viewBox="0 0 58 58">
+          <circle class="ring-bg" cx="29" cy="29" r="23"/>
+          <circle fill="none" stroke="#e84c4c" stroke-width="5" cx="29" cy="29" r="23" stroke-dasharray="144" stroke-dashoffset="21" stroke-linecap="round"/>
+        </svg>
+        <div class="ring-score" style="color:#e84c4c">14.8<span>load</span></div>
+      </div>
+      <div class="ring-desc">QMS · CAPA<br>high-output performer</div>
+    </div>
+    <div class="ring-card sleep">
+      <div class="ring-label">Sleep</div>
+      <div class="ring-container">
+        <svg viewBox="0 0 58 58">
+          <circle class="ring-bg" cx="29" cy="29" r="23"/>
+          <circle fill="none" stroke="#4ca3e8" stroke-width="5" cx="29" cy="29" r="23" stroke-dasharray="144" stroke-dashoffset="38" stroke-linecap="round"/>
+        </svg>
+        <div class="ring-score" style="color:#4ca3e8">73%<span>score</span></div>
+      </div>
+      <div class="ring-desc">SaMD · AI/ML<br>emerging tech awareness</div>
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:8px;">
+    <div class="section-head">Coach Insight</div>
+    <div class="insight-box">
+      <div class="insight-text">
+        <strong>Optimal Hire Window Detected.</strong> Viresh's QMS, 510(k), and EU MDR expertise maps onto WHOOP MG's regulatory challenge — FDA clearance for ECG & blood pressure features, ISO 13485 QMS scale-up, and PMS obligations across 56 global markets. His pharmacy background adds a rare clinical pharmacology lens to device submissions.
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+    <div class="col-left">
+      <div class="section">
+        <div class="section-head">Core Competencies</div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">FDA Regulations — 21 CFR 820, 803, 510(k)</span><span class="bar-pct" style="color:#2ee89a">88%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%;background:#2ee89a;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">ISO 13485 · QMS · MDSAP</span><span class="bar-pct" style="color:#2ee89a">86%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:86%;background:#2ee89a;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">EU MDR 2017/745 Compliance</span><span class="bar-pct" style="color:#2ee89a">82%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%;background:#2ee89a;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Post-Market Surveillance · PSURs</span><span class="bar-pct" style="color:#4ca3e8">80%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%;background:#4ca3e8;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Technical Writing · Regulatory Docs</span><span class="bar-pct" style="color:#4ca3e8">84%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:84%;background:#4ca3e8;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">CAPA · Deviation · Change Control</span><span class="bar-pct" style="color:#e8a63a">79%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:79%;background:#e8a63a;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">SaMD · AI/ML Device Regulations</span><span class="bar-pct" style="color:#e84c4c">65%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%;background:#e84c4c;"></div></div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:8px;">
+        <div class="section-head">Key Project</div>
+        <div class="proj-card">
+          <div class="proj-title">Pulse Oximeter 510(k) Pathway Assessment</div>
+          <div class="proj-sub">Class II device (21 CFR 870.2700, DQE). Predicate selection, substantial equivalence. ISO 80601-2-61, ISO 14971, IEC 60601-1, IEC 62366. Directly relevant to WHOOP's sensor-based submissions.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">FDA 510(k)</span>
+            <span class="proj-tag">Class II</span>
+            <span class="proj-tag">ISO 14971</span>
+            <span class="proj-tag">IEC 60601-1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:8px;">
+        <div class="section-head">Why WHOOP</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="s-label">Target</div>
+            <div class="s-val" style="color:#2ee89a;font-size:11px;">WHOOP MG</div>
+            <div class="s-sub">ECG & BP features — FDA clearance pathway</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-label">Markets</div>
+            <div class="s-val" style="color:#4ca3e8;">56</div>
+            <div class="s-sub">US + EU + India regulatory span</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-label">Edge</div>
+            <div class="s-val" style="color:#e8a63a;font-size:10px;">B.Pharm+RA</div>
+            <div class="s-sub">Clinical pharmacology lens</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-label">Status</div>
+            <div class="s-val" style="color:#2ee89a;font-size:10px;">Co-op Ready</div>
+            <div class="s-sub">Graduating Apr 2027</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-right">
+      <div class="section">
+        <div class="section-head">Performance History</div>
+        <div class="tl-item">
+          <div class="tl-dot">RA</div>
+          <div class="tl-content">
+            <div class="tl-role">Quality & Regulatory Intern</div>
+            <div class="tl-org">Glendor, Inc. — Draper, Utah, USA</div>
+            <div class="tl-date">Sept 2025 – Dec 2025</div>
+            <div class="tl-desc">FDA compliance research, global regulatory requirements (US, EU). Technical writing with version-controlled documentation. QMS change control, CAPA, deviation workflows.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">PS</div>
+          <div class="tl-content">
+            <div class="tl-role">Pharmacy Supervisor</div>
+            <div class="tl-org">Datta Krupa Medical Store — India</div>
+            <div class="tl-date">Oct 2023 – Sep 2024</div>
+            <div class="tl-desc">QA, post-market surveillance, GDP compliance across international markets. ISO-aligned document control; CAPA for continuous quality improvement.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">QA</div>
+          <div class="tl-content">
+            <div class="tl-role">Quality Assurance Intern</div>
+            <div class="tl-org">Raichem Medicare Pvt. Ltd — India</div>
+            <div class="tl-date">Jun 2023 – Sep 2023</div>
+            <div class="tl-desc">SOP compliance, GMP documentation, BMR preparation supporting regulatory submissions and Pre-Approval Inspection readiness.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:8px;">
+        <div class="section-head">Certifications</div>
+        <div class="badges">
+          <span class="badge g">MS Reg. Affairs — Northeastern</span>
+          <span class="badge g">B.Pharm — RGUHS India</span>
+          <span class="badge b">FDA 21 CFR 820 · 803</span>
+          <span class="badge b">ISO 13485 · MDSAP</span>
+          <span class="badge r">EU MDR 2017/745</span>
+          <span class="badge r">PMA · PMS · PSURs</span>
+          <span class="badge a">SaMD · AI/ML Devices</span>
+          <span class="badge a">3D Printing Reg. Frameworks</span>
+          <span class="badge">GMP · GDP Compliance</span>
+          <span class="badge">CAPA · Change Control</span>
+          <span class="badge">EDMS · SharePoint</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="whoop-footer">
+    <div class="footer-contact">
+      <span>patil.vires@northeastern.edu</span> &nbsp;·&nbsp; +1 857-339-9355 &nbsp;·&nbsp; Boston, MA
+    </div>
+    <div class="footer-cta">Recruit Viresh →</div>
+  </div>
+
+</div>
+</body>
+</html>
